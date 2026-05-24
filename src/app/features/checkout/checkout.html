@@ -1,0 +1,21 @@
+<section class="checkout">
+  <h1>Checkout</h1>
+  @if (message) {
+    <div class="toast" [class.error]="messageType === 'error'">{{ message }}</div>
+  }
+  <form (ngSubmit)="placeOrder()">
+    <label>
+      Shipping address
+      <textarea [(ngModel)]="shippingAddress" name="address" rows="3" required></textarea>
+    </label>
+    <label>
+      Payment
+      <select [(ngModel)]="paymentMethod" name="payment">
+        <option value="cash">Cash on delivery</option>
+        <option value="card">Card</option>
+      </select>
+    </label>
+    <p class="total">Total: {{ getTotal() | currency }}</p>
+    <button type="submit">Place order</button>
+  </form>
+</section>

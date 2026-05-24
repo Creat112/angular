@@ -1,0 +1,76 @@
+@if (notFound) {
+  <section class="page">
+    <p class="empty">Product not found.</p>
+    <a routerLink="/explore" class="btn-secondary">Back to shop</a>
+  </section>
+} @else if (product) {
+  <section class="product-details page">
+    <a routerLink="/explore" class="back-link">← Back to shop</a>
+    @if (message$ | async; as msg) {
+      <div class="toast" [class.error]="msg.type === 'error'">{{ msg.text }}</div>
+    }
+    <div class="layout card">
+      <div class="gallery">
+        <img [src]="getDisplayImage()" [alt]="product.name" class="main-image" />
+        @if (getVariantImages().length > 1) {
+          <div class="thumbs">
+            @for (img of getVariantImages(); track $index) {
+              <button
+                type="button"
+                class="thumb-btn"
+                [class.active]="$index === activeImageIndex"
+                (click)="activeImageIndex = $index"
+              >
+                <img [src]="img" alt="" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+      <div class="info">
+        <h1>{{ product.name }}</h1>
+        <p class="price">{{ product.price | currency }}</p>
+        @if (product.discount) {
+          <p class="discount">{{ product.discount }}% off</p>
+        }
+        <p class="stock-status" [ngClass]="stockStatusClass(product.stock)">
+          {{ stockLabel(product.stock) }}
+        </p>
+        <p class="description">{{ product.description }}</p>
+        @if (product.colors?.length) {
+          <div class="colors">
+            <span class="label">Color</span>
+            <div class="color-swatches">
+              @for (color of product.colors; track color.id ?? color.name) {
+                <button
+                  type="button"
+                  class="swatch"
+                  [style.background]="color.code"
+                  [class.active]="selectedColor?.name === color.name"
+                  [title]="color.name"
+                  (click)="selectColor(color)"
+                ></button>
+              }
+            </div>
+            @if (selectedColor?.name) {
+              <span class="color-name">{{ selectedColor?.name }}</span>
+            }
+          </div>
+        }
+        <div class="quantity">
+          <button type="button" class="btn-secondary" (click)="decreaseQuantity()">−</button>
+          <span>{{ quantity }}</span>
+          <button type="button" class="btn-secondary" (click)="increaseQuantity()">+</button>
+        </div>
+        <button
+          type="button"
+          class="btn-primary add-btn"
+          [disabled]="!isInStock(product.stock)"
+          (click)="addToCart()"
+        >
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </section>
+}

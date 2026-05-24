@@ -1,0 +1,32 @@
+.data-table {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.data-table th {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.data-table select {
+  padding: 0.35rem 0.5rem;
+}
+
+.data-table button {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid var(--danger);
+  color: #fca5a5;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+}

@@ -1,0 +1,21 @@
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.admin-header button {
+  background: var(--surface-elevated);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+}
+
+.admin-header button:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}

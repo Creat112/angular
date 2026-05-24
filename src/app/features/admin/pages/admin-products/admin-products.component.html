@@ -1,0 +1,105 @@
+<div class="admin-products">
+  <div class="toolbar">
+    <h1>Products</h1>
+    <button type="button" (click)="openAdd()">Add product</button>
+  </div>
+
+  @if (loading) {
+    <p class="loading-overlay">Loading products…</p>
+  }
+  @if (message) {
+    <div class="toast" [class.error]="messageType === 'error'">{{ message }}</div>
+  }
+
+  @if (showForm) {
+    <div class="form-panel">
+      <h2>{{ editingId ? 'Edit product' : 'New product' }}</h2>
+      <form (ngSubmit)="saveProduct()">
+        <div class="grid-2">
+          <label>Name <input [(ngModel)]="form.name" name="name" required /></label>
+          <label>Category <input [(ngModel)]="form.category" name="category" required /></label>
+          <label>Price <input type="number" [(ngModel)]="form.price" name="price" required /></label>
+          <label>Discount % <input type="number" [(ngModel)]="form.discount" name="discount" /></label>
+        </div>
+        <label>Description <textarea [(ngModel)]="form.description" name="description" rows="2"></textarea></label>
+        <label class="file-label">
+          Main image
+          <input type="file" accept="image/*" (change)="onMainImageSelected($event)" />
+        </label>
+        @if (form.image) {
+          <img [src]="form.image" class="preview main-preview" alt="" />
+        }
+        <label><input type="checkbox" [(ngModel)]="form.enabled" name="enabled" /> Enabled</label>
+
+        <h3>Color variants</h3>
+        @for (variant of form.variants; track $index) {
+          <div class="variant-card">
+            <div class="variant-header">
+              <strong>Variant {{ $index + 1 }}</strong>
+              <button type="button" class="btn-danger" (click)="removeVariant($index)">Remove</button>
+            </div>
+            <div class="grid-3">
+              <label>Color name <input [(ngModel)]="variant.name" [name]="'vname' + $index" /></label>
+              <label>Color code <input type="color" [(ngModel)]="variant.code" [name]="'vcode' + $index" /></label>
+              <label>Stock <input type="number" [(ngModel)]="variant.stock" [name]="'vstock' + $index" min="0" /></label>
+            </div>
+            <label class="file-label">
+              Variant images (multiple)
+              <input type="file" accept="image/*" multiple (change)="onVariantImagesSelected(variant, $event)" />
+            </label>
+            <div class="image-url-row">
+              <input #urlInput type="text" placeholder="Or paste image URL" />
+              <button type="button" (click)="addImageUrl(variant, urlInput.value); urlInput.value = ''">
+                Add URL
+              </button>
+            </div>
+            <div class="image-previews">
+              @for (img of variant.images; track $index) {
+                <div class="thumb-wrap">
+                  <img [src]="img" alt="" />
+                  <button type="button" (click)="removeImage(variant, $index)">×</button>
+                </div>
+              }
+            </div>
+          </div>
+        }
+        <button type="button" class="btn-secondary" (click)="addVariant()">+ Add color variant</button>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" [disabled]="saving">
+            {{ saving ? 'Saving…' : 'Save' }}
+          </button>
+          <button type="button" class="btn-secondary" (click)="closeForm()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <table class="products-table">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Variants</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of products; track p.id) {
+        <tr>
+          <td><img [src]="productThumb(p)" alt="" class="table-thumb" /></td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.price | currency }}</td>
+          <td>{{ p.stock }}</td>
+          <td>{{ p.colors?.length ?? 0 }}</td>
+          <td>
+            <button type="button" (click)="openEdit(p)">Edit</button>
+            <button type="button" class="btn-danger" (click)="deleteProduct(p.id)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

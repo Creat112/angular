@@ -1,0 +1,11 @@
+<section class="track">
+  <h1>Track Order</h1>
+  <input [(ngModel)]="query" placeholder="Order ID or email" />
+  <button type="button" (click)="track()">Track</button>
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+  @if (result) {
+    <pre>{{ result | json }}</pre>
+  }
+</section>

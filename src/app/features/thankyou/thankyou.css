@@ -1,0 +1,11 @@
+.thankyou {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.thankyou a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent-color);
+  text-decoration: underline;
+}

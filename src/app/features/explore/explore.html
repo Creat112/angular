@@ -1,0 +1,47 @@
+<section class="explore page">
+  <header class="page-header">
+    <h1>Explore</h1>
+    <input
+      type="search"
+      class="search-input"
+      [(ngModel)]="search"
+      (ngModelChange)="applyFilter()"
+      placeholder="Search by name or category…"
+    />
+  </header>
+  @if (message) {
+    <div class="toast" [class.error]="messageType === 'error'">{{ message }}</div>
+  }
+  <div class="product-grid">
+    @for (product of filtered; track product.id) {
+      <article class="product-card card" (click)="goToProduct(product.id)" role="button" tabindex="0">
+        <img [src]="getProductImage(product)" [alt]="product.name" />
+        <div class="product-card-body">
+          <h3>{{ product.name }}</h3>
+          <p class="price">{{ product.price | currency }}</p>
+          <p class="stock-tag" [ngClass]="stockStatusClass(product.stock)">{{ stockLabel(product.stock) }}</p>
+          @if (product.colors?.length) {
+            <div class="color-swatches" (click)="$event.stopPropagation()">
+              @for (color of product.colors; track color.id ?? color.name) {
+                <button
+                  type="button"
+                  class="swatch"
+                  [style.background]="color.code"
+                  [class.active]="selectedColors.get(product.id)?.name === color.name"
+                  (click)="selectColor(product.id, color)"
+                ></button>
+              }
+            </div>
+          }
+          <button
+            class="btn-primary add-to-cart-btn"
+            [disabled]="!isInStock(product.stock)"
+            (click)="addToCart($event, product)"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>

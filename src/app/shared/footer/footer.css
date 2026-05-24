@@ -1,0 +1,13 @@
+.footer {
+  margin-top: 3rem;
+  padding: 2rem;
+  text-align: center;
+  background: var(--surface);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.footer a {
+  display: inline-block;
+  margin-top: 0.5rem;
+}

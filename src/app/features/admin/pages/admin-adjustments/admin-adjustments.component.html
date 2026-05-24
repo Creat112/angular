@@ -1,0 +1,11 @@
+<h1>Adjustments</h1>
+<form class="inline-form" (ngSubmit)="add()">
+  <input type="number" [(ngModel)]="amount" name="amount" placeholder="Amount" required />
+  <input [(ngModel)]="description" name="description" placeholder="Description" required />
+  <button type="submit">Add</button>
+</form>
+<ul>
+  @for (a of adjustments; track a.id) {
+    <li>{{ a.description }}: {{ a.amount | currency }} — {{ a.created_at | date: 'short' }}</li>
+  }
+</ul>

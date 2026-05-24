@@ -1,0 +1,8 @@
+@import '../home/home.css';
+
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.65rem 1rem;
+  margin-top: 0.75rem;
+}

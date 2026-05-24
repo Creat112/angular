@@ -1,0 +1,4 @@
+<header class="admin-header">
+  <span>Welcome, {{ auth.getCurrentUser()?.name }}</span>
+  <button type="button" (click)="auth.logout()">Logout</button>
+</header>

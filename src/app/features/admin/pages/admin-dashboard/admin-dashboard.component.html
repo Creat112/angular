@@ -1,0 +1,22 @@
+<h1>Dashboard</h1>
+<div class="stats-grid">
+  <div class="stat-card">
+    <span>Products</span>
+    <strong>{{ stats['products'] || 0 }}</strong>
+  </div>
+  <div class="stat-card">
+    <span>Orders</span>
+    <strong>{{ stats['orders'] || 0 }}</strong>
+  </div>
+  <div class="stat-card alert">
+    <span>Low stock</span>
+    <strong>{{ stats['low_stock'] || 0 }}</strong>
+    <a routerLink="/admin/products">View</a>
+  </div>
+  <div class="stat-card alert">
+    <span>Out of stock</span>
+    <strong>{{ stats['out_of_stock'] || 0 }}</strong>
+    <a routerLink="/admin/products">View</a>
+  </div>
+</div>
+

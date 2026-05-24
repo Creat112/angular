@@ -1,0 +1,19 @@
+<h1>Coupons</h1>
+<form class="inline-form" (ngSubmit)="add()">
+  <input [(ngModel)]="form.code" name="code" placeholder="Code" required />
+  <select [(ngModel)]="form.type" name="type">
+    <option value="percentage">Percentage</option>
+    <option value="fixed">Fixed</option>
+    <option value="free_shipping">Free shipping</option>
+  </select>
+  <input type="number" [(ngModel)]="form.value" name="value" />
+  <button type="submit">Add</button>
+</form>
+<ul>
+  @for (c of coupons; track c.id) {
+    <li>
+      {{ c.code }} — {{ c.type }} {{ c.value }}
+      <button type="button" (click)="delete(c.id)">Delete</button>
+    </li>
+  }
+</ul>

@@ -1,0 +1,15 @@
+<section class="auth-page card">
+  <h1>Create account</h1>
+  @if (message) {
+    <div class="toast" [class.error]="messageType === 'error'">{{ message }}</div>
+  }
+  <form (ngSubmit)="register()">
+    <label>Name <input [(ngModel)]="name" name="name" required /></label>
+    <label>Email <input type="email" [(ngModel)]="email" name="email" required /></label>
+    <label>Password <input type="password" [(ngModel)]="password" name="password" required /></label>
+    <button type="submit" class="btn-primary" [disabled]="loading">
+      {{ loading ? 'Creating…' : 'Register' }}
+    </button>
+  </form>
+  <p class="footer-link">Have an account? <a routerLink="/login">Sign in</a></p>
+</section>

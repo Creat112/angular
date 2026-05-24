@@ -1,0 +1,8 @@
+<section class="thankyou">
+  <h1>Thank you!</h1>
+  <p>Your order has been placed successfully.</p>
+  @if (orderId) {
+    <p>Order #{{ orderId }}</p>
+  }
+  <a routerLink="/home">Continue shopping</a>
+</section>

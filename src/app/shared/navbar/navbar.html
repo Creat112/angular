@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <a routerLink="/home" class="logo">Emmorce</a>
+  <div class="nav-links">
+    <a routerLink="/home">Home</a>
+    <a routerLink="/explore">Explore</a>
+    @if (isLoggedIn) {
+      <a routerLink="/cart">Cart ({{ cartCount }})</a>
+    }
+    @if (isAdmin) {
+      <a routerLink="/admin">Admin</a>
+    }
+    @if (!isLoggedIn) {
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    } @else {
+      <span class="user-name">Hi, {{ userName }}</span>
+      <button type="button" class="btn-link" (click)="logout()">Logout</button>
+    }
+  </div>
+</nav>
